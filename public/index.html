@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Change Impact Explorer</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to analysis</a>
+  <header><div class="frame mast"><span class="mark" aria-hidden="true">↳</span><strong>Change Impact Explorer</strong><span class="local">Synthetic workspace</span></div></header>
+  <main id="main" class="frame">
+    <h1>See what a change touches.</h1>
+    <p class="intro">Trace dependencies and find who should verify the rollout.</p>
+    <section class="controls" aria-label="Planned change">
+      <div><label for="change">Planned change</label><select id="change" disabled></select></div>
+      <p id="description"></p>
+    </section>
+    <p id="status" role="status">Loading planned changes…</p>
+    <section id="report" hidden aria-labelledby="summary-title">
+      <div class="overview">
+        <div class="rollout">
+          <h2 id="summary-title"></h2>
+          <p id="owner"></p><p id="check"></p>
+        </div>
+        <div class="metric"><strong id="direct">0</strong><span>Direct impacts</span></div>
+        <div class="metric"><strong id="indirect">0</strong><span>Indirect impacts</span></div>
+      </div>
+      <div class="section-head"><h2>Affected applications</h2><p>Arrows point from a consumer to its dependency.</p></div>
+      <div id="applications" class="applications"></div>
+      <details class="evidence">
+        <summary id="evidence-title">Query evidence</summary>
+        <p>Relate follows directed paths of up to five hops. It excludes paths that revisit a node and collapses duplicate routes. Each application is classified by its shortest route.</p>
+        <h3>Cypher</h3><pre id="query" tabindex="0"></pre>
+        <h3>Parameters</h3><pre id="params" tabindex="0"></pre>
+        <h3>Rows returned</h3><pre id="rows" tabindex="0"></pre>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
