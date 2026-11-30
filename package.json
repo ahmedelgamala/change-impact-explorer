@@ -1,0 +1,9 @@
+{
+  "name": "change-impact-explorer",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": { "start": "node server.cjs", "test": "node --test", "inspect": "node inspect.cjs" },
+  "dependencies": { "@relate/relate": "1.2.0" },
+  "overrides": { "koffi": "3.3.8" }
+}
